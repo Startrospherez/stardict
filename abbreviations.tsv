@@ -1,0 +1,334 @@
+symbol	category	lang_scope	meaning
+อ.	note	th	อฏฺฐกถา, อรรถกถา
+อ.ก.	pos	th	อกรรมกริยา
+อ.กา.	grammar	th	อปาทานการก, ปัญจมีวิภัตติ
+องฺ.	book	th	องฺคุตฺตรนิกาย
+องฺ.อ.	book	th	องคุตฺตรนิกาย อฏฺฐกถา
+อ.ทา.	book	th	อปทาน
+อธิ.กา.	grammar	th	อธิกรณการก, สัตตมีวิภัตติ
+อนุ.	book	th	อนุวํส
+อภิธา.	book	th	อภิธานปฺปทีปิกา
+อภิ.ส.	book	th	อภิธมฺมตฺถสงคห
+อ.ศา.	book	th	อวทานศาตก
+อ.สา.	book	th	อฏฺฐสาลินี
+อัช.	grammar	th	อัชชัตตนี (บอกอดีตกาล ตั้งแต่วันนี้)
+อัต.	grammar	th	อัตตโนบท
+อัพ.	pos	th	อัพยยศัพท์
+อิต., อิตฺ.	pos	th	อิตถีลิงค์, อิตถีลิงฺค
+อิติ.	book	th	อิติวุตฺตก
+อุ.	note	th	อุทาหรณ์, ตัวอย่าง
+อุปมา	note	th	โดยอรรถ, โดยความหมาย
+อุต.	grammar	th	อุตตมบุรุษ
+เอก.	grammar	th	เอกพจน์, เอกวจนะ
+ก.	pos	th	กริยา
+ก.กา.	grammar	th	กรณการก, ตติยาวิภัตติ
+ก.กิ.	pos	th	กริยากิตก์
+กถา.	book	th	กถาวตฺถุ
+กถา.อ.	book	th	กถาวตฺถุ อฏฺฐกถา
+กรรต.กา.	grammar	th	กรรตุการก, ปฐมาวิภัตติ
+กรรม.กา	grammar	th	กรรมการก, ทุติยาวิภัตติ
+ก.วิ.	pos	th	กริยาวิเศษณ์
+ก.อา.	pos	th	กริยาอาขยาต, กริยาคุมพากย์
+กัจ., กจฺ.	book	th	กัจจายนะ, กจฺจายนปกรณ
+กัต.	grammar	th	กัตตุวาจก
+กัม.	grammar	th	กัมมวาจก
+กัมม.	grammar	th	กัมมธารยสมาส
+กาพย์สัน.	lang	th	กาพย์สันสกฤต
+กาลา	grammar	th	กาลาติปัตติ (บอกอนาคตกาลแห่งอดีต)
+ขุ.	book	th	ขุทฺทกนิกาย
+ขุ.อ.	book	th	ขุทฺทกนิกาย อฏฺฐกถา
+คุณ.	pos	th	คุณศัพท์, คุณนาม
+จ.ปิ.	book	th	จริยาปิฎก
+จุลฺ.นิ.	book	th	จุลฺลนิทฺเทส
+ชา.	book	th	ชาตก
+ชา.มา.	book	th	ชาตกมาลา
+ต.	book	th	ไตรปิฎก, ตำรา
+ตามตัว.	note	th	ตามตัวอักษร, ตามรูปศัพท์
+ติ.ป.	book	th	ติกปฏฺฐาน
+เถร.	book	th	เถรคาถา
+เถร.อ.	book	th	เถรคาถา อฏฺฐกถา
+เถรี.	book	th	เถรีคาถา
+เถรี.อ.	book	th	เถรีคาถา อฏฺฐกถา
+ทวัน.	grammar	th	ทวันทวสมาส
+ทา.วํ.	book	th	ทาฐาวํส
+ทิวฺ.	book	th	ทิวฺยาวทาน
+ที.	book	th	ทีฆนิกาย
+ที.อ.	book	th	ทีฆนิกาย อฏฺฐกถา
+ธ., ธ.ป.	book	th	ธมฺมปท
+ธ.ส.	book	th	ธมฺมสงฺคณี
+ธ.ส.อ.	book	th	ธมฺมสงฺคณี อฏฺฐกถา
+ธ.อ.	book	th	ธมฺมปท อฏฺฐกถา
+ธา.ป.	book	th	ธาตุปาจ
+ธา.ม.	book	th	ธาตุมญฺชุสา
+น.	note	th	หน้า
+นปุํ., นปุ.	pos	th	นปุงสกลิงค์, นปุ่สกลิงค
+นาม.	pos	th	นามศัพท์, นามนาม
+นิยม ก.วิ.	pos	th	นิยมกริยาวิเศษณ์
+นิรุกติ., นิรุกติ	note	th	นิรุกติศาสตร์
+เน.ป.	book	th	เนตติปกรณ
+บา.	lang	th	บาลี
+ปกติ.	grammar	th	ปกติสังขยา, แสดงการนับจำนวน
+ปฏิ.ส.	book	th	ปฏิสมฺภิทามคฺค
+ป.ที.	book	th	ปรมตฺถทีปนี
+ประ.	grammar	th	ประถมบุรุษ
+ปรัส.	grammar	th	ปรัสสบท
+ปรา.	lang	th	ปรากฤต
+ปโรก.	grammar	th	ปโรกขา (บอกอดีตกาล ไม่มีกำหนด)
+ปัญ.	grammar	th	ปัญจมี (บอกความบังคับ ความหวัง ความอ้อนวอน ฯลฯ)
+ปญฺจ.ที., ปญฺ.ที.	book	th	ปญฺจคติทีปนี
+ปุ.	book	th	ปุคฺคลปญฺญตฺติ
+ปุ.อ.	book	th	ปุคฺคลปญฺญตฺติ อฏฺฐกถา
+ปุํ.	pos	th	ปุงลิงค์, ปุํลิงฺค
+ปูรณ.	grammar	th	ปูรณสังขยา, การนับแสดงลำดับ
+เปต.	book	th	เปตวตฺถุ
+เปต.อ.	book	th	เปตวตฺถุ อฏฺฐกถา
+พ.	lang	th	พม่า
+พหุ.	grammar	th	พหูพจน์, พหุวจนะ
+พุ.	book	th	พุทธวํส
+พุทธสัน.	lang	th	พุทธสันสกฤต
+ภวิ.	grammar	th	ภวิสสันติ (บอกอนาคตกาลแห่งปัจจุบัน)
+ม.	book	th	มชุฌิมนิกาย
+ม.อ.	book	th	มชุฌิมนิกาย อฏฺฐกถา
+ม.ว.	book	th	มหาวสฺตุ
+ม.วฺย.	book	th	มหาวฺยุปตฺติ
+ม.วํ.	book	th	มหาวํส
+มหา.นิ.	book	th	มหานิทฺเทส
+มหา.วํ.	book	th	มหาโพธิวํส
+มัธ.	grammar	th	มัธยมบุรุษ
+มิลินฺ.	book	th	มิลินฺทปญฺหา
+ร.ว.	book	th	รตฺตนาวลี
+ล.วิ.	book	th	ลลิตวิสตร
+วัต.	grammar	th	วัตตมานา (บอกปัจจุบันกาล)
+วิ.	book	th	วินยปิฎก
+วิภงฺค.	book	th	วิภงฺคปกรณ
+วิ.ม.	book	th	วิสุทฺธิมคุค
+วิมาน.	book	th	วิมานวตฺถุ
+วิมาน.อ.	book	th	วิมานวตฺถุ อฏฺฐกถา
+ศิ.ส.	book	th	ศิกุษาสมุจฺจย
+ส.ก.	pos	th	สกรรมกริยา
+ส.กา.	grammar	th	สัมพันธการก, ฉัฏฐีวิภัตติ
+ส.ปา.	book	th	สมนฺตปฺปาสาทิกา
+สรรพ.	pos	th	สรรพนาม
+สัต.	grammar	th	สัตตมี (บอกความยอมตาม, ความกำหนด, ความรำพึง ฯลฯ)
+สัมป.กา.	grammar	th	สัมปทานการก, จตุตถีวิภัตติ
+สทฺ.ปา.	book	th	สทฺธมฺโมปายน
+สํ.	book	th	สํยุตฺตนิกาย
+สํ.อ.	book	th	สํยุตตนิกาย อฏฺฐกถา
+สี.	lang	th	สีหล, สิงหล
+สุ.วิ.	book	th	สุมงฺคลวิลาสินี
+สุตฺ,นิ.	book	th	สุตฺตนิปาต
+สุตฺ.นิ.อ.	book	th	สุตฺตนิปาต อฏฺฐกถา
+หียัต., หีย.	grammar	th	หียัตตนี (บอกอดีตกาล ตั้งแต่วานนี้)
+A	book	en	Anguttara
+Abhp	book	en	Abhidhānappadīpikā.
+Ap	book	en	Apadāna.
+Av. Ś.	book	en	Avadāna-śataka
+Bdhd	book	en	Buddhadatta
+Brethren: see Psalms.	book	en	
+Bu	book	en	Buddha-vaŋsa
+Cp	book	en	Cariya-pițaka
+Cpd	book	en	Compendium
+D	book	en	Dīgha. .
+Dāvs	book	en	Dațhā-vaŋsa
+Dh	book	en	Dhammapada.
+Dhs	book	en	Dhammasangaņi
+Dhs trsl.	book	en	Atthasālini.
+Dial.	book	en	Dialogues
+Divy	book	en	Divyâvadāna
+Dpvs	book	en	Dīpavaŋsa
+Halāyudha: see Aufrecht	book	en	
+It	book	en	Itivuttaka
+J	book	en	Jātaka
+J A O S.	book	en	Journal Amer. Or. Soc.
+J As.	book	en	Journal Asiatique.
+J P T S.	book	en	Journal Pali Text Soc.
+J R A S.	book	en	Journal Royal Asiatic Soc.
+Jtm	book	en	Jātakamālā .
+Kacc	book	en	Kaccāyana
+Kh	book	en	Khuddakapāțha
+K S	book	en	Kindred Sayings
+Kvu	book	en	Kathāvatthu
+KZ	book	en	Kuhn's Zeitschrift
+Lal. V.	book	en	Lalita Vistara.
+M	book	en	Majjhima
+Mhbv	book	en	Mahābodhi-vaŋsa
+Mhvs	book	en	Mahāvaŋsa
+Miln	book	en	Milinda-pañha
+M Vastu	book	en	Mahā-vastu
+Mvyut	book	en	Mahāvyutpatti
+Mystic: see Manual	book	en	
+Nd¹	book	en	Mahāniddesa
+Nd²	book	en	Cullaniddesa
+Nett	book	en	Netti-pakaraṇa
+Pgdp	book	en	Pañcagati-dīpana
+Ps	book	en	Paṭisambhidā-magga
+Pug	book	en	Puggala-paññatti
+Pv	book	en	Petavatthu
+S	book	en	Saŋyutta.
+S B E	book	en	Sacred Books of the East.
+Sdhp	book	en	Saddhammopāyana
+Śikṣ	book	en	Śikṣāsamuccaya
+Sisters: see Psalms	book	en	
+Sn	book	en	Sutta-nipāta
+Th 1	book	en	Theragāthā
+Th 2	book	en	Therigāthā
+Toev.	book	en	Toevoegselen
+Ud	book	en	Udāna
+Vbh	book	en	Vibhanga
+Vin	book	en	Vinaya
+Vism	book	en	Visuddhi-magga
+Vv	book	en	Visuddhi-magga
+ZDMG.	book	en	Zeitschrift der Deutschen Morgenländischen Gesellschaft
+A in combⁿ. with a Title letter.(e.g. DhA) = Commentary (on Dh).	en-gram	en	
+abl.	en-gram	en	ablative
+abs.	en-gram	en	absolute(ly)
+abstr.	en-gram	en	abstract
+acc.	en-gram	en	accusative
+act.	en-gram	en	active
+add.	en-gram	en	addition
+adj.	en-gram	en	adjective
+adv.	en-gram	en	adverb
+Ags.	lang	en	Anglo-Saxon
+aor.	en-gram	en	aorist
+appl.	en-gram	en	applied
+art.	en-gram	en	article
+attr.	en-gram	en	attribute
+Av.	lang	en	Avesta
+BB	lang	en	Burmese MSS
+bef.	en-gram	en	before
+BSk.	lang	en	Buddhist Sanskrit
+C (& Cy) Commentary (when cited in explⁿ of a Text passage).	en-gram	en	
+caus.	en-gram	en	causative
+cert.	en-gram	en	certain
+coll.	en-gram	en	collective
+combᵈ, combⁿ combined, combination	en-gram	en	
+comp.	en-gram	en	comparative, comparison, composition
+cond.	en-gram	en	conditional
+cons.	en-gram	en	consonant
+corr.	en-gram	en	correct(ed)
+correl.	en-gram	en	correlation, correlative
+cp.	en-gram	en	compare
+cpd.	en-gram	en	compound
+dat.	en-gram	en	dative
+den.	en-gram	en	denominative
+der.	en-gram	en	derived, derivation
+des.	en-gram	en	desiderative
+dial.	en-gram	en	dialect(ical)
+diff.	en-gram	en	different
+dist.	en-gram	en	distinct, distinguished
+E.	lang	en	English
+e. g.	en-gram	en	for instance
+encl.	en-gram	en	enclitic
+ep.	en-gram	en	epithet
+esp.	en-gram	en	especially
+etym.	en-gram	en	etymology
+exc.	en-gram	en	except
+excl.	en-gram	en	exclamation, exclusive
+expl.	en-gram	en	explaination, explained
+f.	en-gram	en	feminine
+fig	en-gram	en	figurative(ly)
+foll.	en-gram	en	following
+form.	en-gram	en	formation
+fr.	en-gram	en	from
+freq.	en-gram	en	frequently, frequentative
+fut.	en-gram	en	future
+Gall.	lang	en	Gallic
+gen.	en-gram	en	genitive
+ger.	en-gram	en	gerund
+Ger.	lang	en	German
+Goth.	lang	en	Gothic
+Gr.	lang	en	Greek
+gram.	en-gram	en	grammar, °atical
+grd.	en-gram	en	gerundive
+ibid.	en-gram	en	at the same passage
+id.	en-gram	en	the same
+id. p.	en-gram	en	identical passage
+i. e.	en-gram	en	that is
+i. g.	en-gram	en	in general
+imper.	en-gram	en	imperative
+impers.	en-gram	en	impersonal
+impf.	en-gram	en	imperfect
+Ind.	en-gram	en	Index
+ind.	en-gram	en	indicative
+indecl.	en-gram	en	indeclinable
+indef.	en-gram	en	indefinite
+inf.	en-gram	en	infinitive
+instr.	en-gram	en	instrumental
+interr.	en-gram	en	interrogative
+intrs.	en-gram	en	intransitive
+iter.	en-gram	en	iterative
+Lat.	lang	en	Latin
+l. c.	en-gram	en	loco citato
+lit.	en-gram	en	literal(ly), literary
+Lit.	lang	en	Lithuanian
+loc.	en-gram	en	locative
+m.	en-gram	en	masculine
+med.	en-gram	en	medium (middle)
+N.	en-gram	en	Name
+n.	en-gram	en	noun, note
+nom.	en-gram	en	nominative
+Np.	en-gram	en	Name of person
+Npl.	en-gram	en	Name of place
+nt.	en-gram	en	neuter
+num.	en-gram	en	numeral
+Obulg.	lang	en	Old-bulgarian
+Ohg.	lang	en	Old-high-german
+Oicel.	lang	en	Old-icelandic
+Oir.	lang	en	Old-irish
+onom.	en-gram	en	onomatopoetic
+opp.	en-gram	en	opposed, opposite
+ord.	en-gram	en	ordinal, ordinary
+orig.	en-gram	en	original(ly)
+P.	lang	en	Pāli
+part.	en-gram	en	particle
+pass.	en-gram	en	passive
+perf.	en-gram	en	perfect
+pers.	en-gram	en	personal
+pl.	en-gram	en	plural
+pop.	en-gram	en	popular
+poss.	en-gram	en	possessive
+pot.	en-gram	en	potential
+pp·	en-gram	en	past participle
+ppr.	en-gram	en	present participle
+prec.	en-gram	en	preceding
+pred.	en-gram	en	predicative
+pref.	en-gram	en	prefix
+prep.	en-gram	en	preposition
+pres.	en-gram	en	present
+pret.	en-gram	en	preterite
+Prk.	lang	en	Prakrit
+prob.	en-gram	en	probably
+pron.	en-gram	en	pronoun
+pt.	en-gram	en	part
+PTS.	lang	en	Pāli Text Society
+q. v.	en-gram	en	quod vide (which see)
+ref.	en-gram	en	reference, referred
+refl.	en-gram	en	reflexive
+rel.	en-gram	en	relation, relative
+sep.	en-gram	en	separate(ly)
+sg.	en-gram	en	singular
+Sk.	lang	en	Sanskrit
+sq.	en-gram	en	and following
+SS.	lang	en	Singhalese MSS.
+ster.	en-gram	en	stereotype
+suff	en-gram	en	suffix
+sup.	en-gram	en	superlative
+s. V.	en-gram	en	sub voce (under the word mentioned)
+syn.	en-gram	en	synonym(ous)
+T.	en-gram	en	Text
+trans.	en-gram	en	transitive
+trsl.	en-gram	en	translated, translation
+t. t.	en-gram	en	technical term
+t. t. g.	en-gram	en	technical term in grammar
+v.	en-gram	en	verse
+var.	en-gram	en	variant, various
+var. lect.	en-gram	en	various reading
+voc.	en-gram	en	vocative
+Wtb.	en-gram	en	Wörterbuch
+√	symbol	both	ธาตุ หรือ รากศัพท์
+*	symbol	both	แสดงถึงธาตุที่สร้างขึ้นหรือโดยอนุมาน / คำสันสกฤตที่สร้างตามคำบาลี
+°	symbol	both	ใช้แทนคำซึ่งเป็นส่วนแรก (°—) หรือส่วนที่สอง (—°) ของสมาส
+>	symbol	both	ชี้ความเกี่ยวพันด้านนิรุกติศาสตร์ / การวิวัฒนาการระหว่างคำ
+~	symbol	both	เหมือนกัน / ประเภทเดียวกัน
+≈	symbol	both	เหมือนกัน / ประเภทเดียวกัน
++	symbol	both	รวมเข้าด้วยกัน

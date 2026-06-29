@@ -1,0 +1,18 @@
+# ทุกอย่างถูกกันไว้ก่อน เปิดเฉพาะที่ต้องใช้จริง (allowlist) — กันข้อมูลส่วนตัวหลุดขึ้น repo
+*
+
+!.gitignore
+!PaliDict/
+!PaliDict/**
+!abbreviations.tsv
+!abbreviations-null.tsv
+!abbreviations-patanukrom.tsv
+!CLAUDE.md
+!README.md
+
+# ของที่ไม่ต้องการแม้อยู่ใต้ PaliDict/ (build artifact / IDE-local / ไฟล์ชั่วคราว)
+PaliDict/__pycache__/
+PaliDict/**/__pycache__/
+PaliDict/**/*.pyc
+PaliDict/**/*.tmp.*
+PaliDict/.claude/
