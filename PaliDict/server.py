@@ -25,7 +25,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.path.join(HERE, "pali_dict.sqlite")
 INDEX_HTML = os.path.join(HERE, "index.html")
 FONT_PATH = os.path.join(HERE, "pali-font.ttf")
-HOST = "0.0.0.0"
+BIND_HOST = "0.0.0.0"
+BROWSER_HOST = "127.0.0.1"
 PORT = 8765
 PORT_RANGE = 10  # ถ้าพอร์ตไม่ว่าง จะลองพอร์ตถัดไปได้ถึง 8765..8774
 
@@ -231,7 +232,7 @@ def is_our_server(port):
     """เช็คว่าพอร์ตนี้คือเซิร์ฟเวอร์ Pali Translator ของเราที่รันอยู่แล้วหรือไม่"""
     import urllib.request
     try:
-        with urllib.request.urlopen(f"http://{HOST}:{port}/api/search?q=__ping__", timeout=2) as r:
+        with urllib.request.urlopen(f"http://{BROWSER_HOST}:{port}/api/search?q=__ping__", timeout=2) as r:
             data = json.loads(r.read().decode("utf-8"))
             return bool(data.get("ok"))
     except Exception:
@@ -253,13 +254,13 @@ def main():
     chosen_port = None
     for port in range(PORT, PORT + PORT_RANGE):
         try:
-            server = DictServer((HOST, port), Handler)
+            server = DictServer((BIND_HOST, port), Handler)
             chosen_port = port
             break
         except OSError:
             # พอร์ตไม่ว่าง — ถ้าเป็นเซิร์ฟเวอร์ของเราเองที่รันค้างอยู่ ก็แค่เปิดเบราว์เซอร์ไปหามัน
             if port == PORT and is_our_server(port):
-                url = f"http://{HOST}:{port}/"
+                url = f"http://{BROWSER_HOST}:{port}/"
                 print(f"พจนานุกรมเปิดอยู่แล้วที่ {url} — กำลังเปิดเบราว์เซอร์ให้")
                 open_browser_later(url)
                 return
@@ -270,7 +271,7 @@ def main():
         print("ลองปิดโปรแกรมที่ใช้พอร์ตเหล่านี้ แล้วเปิดใหม่อีกครั้ง", file=sys.stderr)
         sys.exit(1)
 
-    url = f"http://{HOST}:{chosen_port}/"
+    url = f"http://{BROWSER_HOST}:{chosen_port}/"
     print(f"Pali Translator พร้อมใช้งานที่ {url}")
     if chosen_port != PORT:
         print(f"(พอร์ต {PORT} ไม่ว่าง จึงใช้ {chosen_port} แทน)")

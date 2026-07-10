@@ -17,7 +17,7 @@
     --bg:#f4f1ea; --card:#ffffff; --ink:#2b2b2b; --muted:#8a8275;
     --accent:#8a6d3b; --accent2:#b8860b; --line:#e6e0d4; --hi:#fff3cd;
     --eng:#4a5568; --hdr1:#fbf9f4; --hdr2:#f4f1ea; --chip:#efe9da; --chip-h:#e4dcc6;
-    --fs:1.6;  /* ตัวคูณขนาดตัวอักษร ปรับด้วยปุ่ม A−/A+ (ช่วง 1.1–1.8) */
+    --fs:1;  /* ตัวคูณขนาดตัวอักษร ปรับด้วยปุ่ม A−/A+ */
     /* ใช้กับข้อความที่มีบาลี (หัวศัพท์ + คำแปล) ให้ TF มาก่อน แล้วค่อย fallback */
     --pali-font:'PaliTF','Sarabun','Leelawadee UI','Tahoma',sans-serif;
   }
@@ -43,7 +43,7 @@
     padding:18px 16px 14px;
   }
   .wrap{max-width:780px; margin:0 auto}
-  .title{display:flex; align-items:baseline; gap:10px; margin:0 0 12px}
+  .title{display:flex; align-items:baseline; gap:10px; margin:0 0 12px; flex-wrap:wrap}
   .title h1{font-size:22px; margin:0; color:var(--accent); font-weight:700}
   .title .sub{font-size:13px; color:var(--muted)}
   .hamburger{position:fixed; top:0; left:0; z-index:20; display:flex; align-items:center; gap:9px;
@@ -285,8 +285,8 @@
       <p>เลือกทั้งหมด : สำหรับการใช้งานทั่วไป<br>เลือกเฉพาะหัวข้อที่ต้องการ : สำหรับการใช้งานเฉพาะทาง (เช่น ต้องการอ้างอิงเฉพาะทาง)</p>
     </div>
   </div>
+  <button class="detail-back-fab" type="button" title="กลับไปรายการ" aria-label="กลับไปรายการ">↑ รายการ</button>
 </div>
-<button class="detail-back-fab" type="button" title="กลับไปรายการ" aria-label="กลับไปรายการ">↑ รายการ</button>
 <footer>พจนานุกรมบาลี-ไทย · ค้นแบบ offline บนเครื่องของคุณ</footer>
 
 <nav class="mtabs">
@@ -419,12 +419,14 @@ function jumpTo(i, instant){
   setActiveList(i);
 }
 
-/* มือถือ: แตะคำ → เข้าโหมดอ่าน เลื่อนอ่านคำถัดไปได้ต่อเนื่องเหมือน desktop (กลับด้วยปุ่ม "↑ รายการ") */
+/* มือถือ: drill-down การ์ดเดียว เพื่อไม่สร้าง DOM ทุกผลลัพธ์บนจอเล็ก */
 function showDetail(i){
   if(i < 0 || i >= curRows.length) return;
+  curSel = i;
+  main.innerHTML = `<button class="detail-back" type="button">← กลับไปรายการ</button>` + cardHTML(curRows[i], lastQuery);
+  main.scrollTop = 0;
+  listEl.querySelectorAll('.litem').forEach((el, idx) => el.classList.toggle('active', idx === i));
   resultsEl.classList.add('show-detail');
-  renderAll(true);
-  jumpTo(i, true);
 }
 
 function paint(term){
