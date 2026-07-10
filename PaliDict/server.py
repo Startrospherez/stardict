@@ -25,7 +25,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.path.join(HERE, "pali_dict.sqlite")
 INDEX_HTML = os.path.join(HERE, "index.html")
 FONT_PATH = os.path.join(HERE, "pali-font.ttf")
-HOST = "127.0.0.1"
+HOST = "0.0.0.0"
 PORT = 8765
 PORT_RANGE = 10  # ถ้าพอร์ตไม่ว่าง จะลองพอร์ตถัดไปได้ถึง 8765..8774
 
@@ -188,6 +188,18 @@ class Handler(BaseHTTPRequestHandler):
             try:
                 res = search(q)
                 self._send(200, json.dumps({"ok": True, "count": len(res), "results": res}, ensure_ascii=False))
+            except Exception as e:
+                self._send(500, json.dumps({"ok": False, "error": str(e)}, ensure_ascii=False))
+            return
+
+        if path == "/api/srccounts":
+            try:
+                named = query_db("SELECT COUNT(*) c FROM p2t WHERE source IS NOT NULL")[0]["c"]
+                bhumi = query_db("SELECT COUNT(*) c FROM p2t WHERE source LIKE '%ภูมิพโลภิกขุ%'")[0]["c"]
+                unknown = query_db("SELECT COUNT(*) c FROM p2t WHERE source IS NULL")[0]["c"]
+                self._send(200, json.dumps({
+                    "ok": True, "named": named, "bhumi": bhumi, "pathan": named - bhumi, "unknown": unknown
+                }, ensure_ascii=False))
             except Exception as e:
                 self._send(500, json.dumps({"ok": False, "error": str(e)}, ensure_ascii=False))
             return

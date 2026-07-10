@@ -17,7 +17,7 @@
     --bg:#f4f1ea; --card:#ffffff; --ink:#2b2b2b; --muted:#8a8275;
     --accent:#8a6d3b; --accent2:#b8860b; --line:#e6e0d4; --hi:#fff3cd;
     --eng:#4a5568; --hdr1:#fbf9f4; --hdr2:#f4f1ea; --chip:#efe9da; --chip-h:#e4dcc6;
-    --fs:1;  /* ตัวคูณขนาดตัวอักษร ปรับด้วยปุ่ม A−/A+ */
+    --fs:1.6;  /* ตัวคูณขนาดตัวอักษร ปรับด้วยปุ่ม A−/A+ (ช่วง 1.1–1.8) */
     /* ใช้กับข้อความที่มีบาลี (หัวศัพท์ + คำแปล) ให้ TF มาก่อน แล้วค่อย fallback */
     --pali-font:'PaliTF','Sarabun','Leelawadee UI','Tahoma',sans-serif;
   }
@@ -46,12 +46,17 @@
   .title{display:flex; align-items:baseline; gap:10px; margin:0 0 12px}
   .title h1{font-size:22px; margin:0; color:var(--accent); font-weight:700}
   .title .sub{font-size:13px; color:var(--muted)}
+  .hamburger{position:fixed; top:0; left:0; z-index:20; display:flex; align-items:center; gap:9px;
+    border:none; background:transparent; color:var(--accent); padding:18px 22px;
+    cursor:pointer; font-size:26px; font-weight:600; font-family:inherit}
+  .hamburger:hover,.hamburger:active{background:var(--chip)}
+  .hamburger span{font-size:15px}
   .searchbox{position:relative}
   #q{
     width:100%; padding:14px 44px 14px 16px; font-size:calc(20px * var(--fs));
     border:2px solid var(--line); border-radius:12px; background:var(--card); color:var(--ink);
     outline:none; transition:border-color .15s;
-    font-family:inherit;
+    font-family:var(--pali-font);
   }
   #q:focus{border-color:var(--accent2)}
   .clear{
@@ -113,7 +118,7 @@
   .eng-tag{display:inline-block; font-size:.72em; font-weight:700; letter-spacing:.5px;
     background:var(--chip); color:var(--eng); border:1px solid var(--line);
     border-radius:5px; padding:0 5px; vertical-align:1px; font-family:'Sarabun',sans-serif; margin-right:4px}
-  .src{margin-top:10px; font-size:12px; color:var(--muted); border-top:1px dashed var(--line); padding-top:8px}
+  .src,.src-unknown{margin-top:10px; font-size:12px; color:var(--muted); border-top:1px dashed var(--line); padding-top:8px}
   mark{background:var(--hi); padding:0 2px; border-radius:3px}
   .empty{text-align:center; color:var(--muted); margin-top:60px}
   .empty .big{font-size:54px; opacity:.4}
@@ -148,6 +153,63 @@
   .modal-card a{color:var(--accent2)}
   .modal-card table{width:100%; border-collapse:collapse; font-size:13px; margin:6px 0}
   .modal-card td{border-bottom:1px solid var(--line); padding:5px 6px; vertical-align:top}
+  /* แผงตัวกรองแหล่งข้อมูล (สไตล์ NotebookLM "Sources") */
+  #pager{display:contents}
+  #srcPanel{display:none; background:var(--card)}
+  .srcPanelHead{display:flex; align-items:center; justify-content:space-between;
+    padding:14px 16px; font-weight:700; color:var(--accent); border-bottom:1px solid var(--line)}
+  .srcClose{display:none; border:none; background:none; font-size:22px; color:var(--muted); cursor:pointer; line-height:1}
+  .srcRow{display:flex; align-items:center; gap:8px; padding:12px 16px;
+    border-bottom:1px solid var(--line); cursor:pointer; font-size:14px}
+  .srcRow-sub{padding:9px 16px 9px 30px; border-bottom:none}
+  .srcRow input{width:17px; height:17px; accent-color:var(--accent); cursor:pointer; flex:0 0 auto}
+  .srcRow b{margin-left:auto; font-weight:400; color:var(--muted); font-size:12px; white-space:nowrap}
+  .srcSubRow{border-bottom:1px solid var(--line)}
+  .srcExpand{display:block; width:100%; text-align:left; background:none; border:none; cursor:pointer;
+    color:var(--accent2); font-size:12.5px; padding:6px 16px 6px 30px; font-family:inherit}
+  .srcSub.hidden{display:none}
+  .srcHint{font-size:12px; color:var(--muted); padding:12px 16px; line-height:1.7}
+  .srcHint b{display:block; color:var(--accent); font-size:12.5px; margin:10px 0 4px}
+  .srcHint b:first-child{margin-top:0}
+  .srcHint ol{margin:0; padding-left:18px}
+  .srcHint li{margin:2px 0}
+  .srcHint p{margin:0}
+  .srcHintHr{border:none; border-top:1px dashed var(--line); margin:10px 0}
+  .mtabs{display:none}
+  .linklike{background:none; border:none; padding:0; margin:0; font:inherit; color:var(--accent2);
+    cursor:pointer; text-decoration:underline}
+  .doc-body{word-break:break-word; font-family:'Sarabun',sans-serif;
+    font-size:13.5px; line-height:1.8; max-height:62vh; overflow:auto; background:var(--bg);
+    border:1px solid var(--line); border-radius:10px; padding:6px 16px; margin-top:8px}
+  .doc-body p{white-space:pre-line; margin:14px 0}
+  .doc-body hr{border:none; border-top:1px dashed var(--line); margin:16px 0}
+  .icon-modal-card{max-width:320px; text-align:center; padding:30px}
+  .icon-modal-card img{width:100%; border-radius:24px; box-shadow:0 8px 30px rgba(0,0,0,.25)}
+  @media(min-width:721px){
+    #srcPanel{position:fixed; top:0; left:0; bottom:0; width:270px; z-index:45; overflow:auto;
+      box-shadow:2px 0 14px rgba(0,0,0,.12); transform:translateX(-100%); transition:transform .2s}
+    body.src-open #srcPanel{display:block; transform:translateX(0)}
+  }
+  /* จอแคบกว่านี้ ปุ่ม "ดูแหล่งข้อมูล" มุมจอจะชน "StarDict" — ดันแถบหัวลงให้พ้นแทนที่จะบีบความกว้างช่องค้นหา */
+  @media(min-width:721px) and (max-width:1100px){
+    .wrap{margin-top:64px}
+  }
+  @media(max-width:720px){
+    #src-open{display:none}
+    #srcPanel{position:fixed; inset:0; bottom:54px; z-index:50; overflow:auto; display:block;
+      transform:translateX(-100%); transition:transform .25s ease; -webkit-overflow-scrolling:touch}
+    body.src-open #srcPanel{transform:translateX(0)}
+    body.src-open .detail-back-fab{display:none !important}
+    .srcClose{display:block}
+    .mtabs{display:flex; position:fixed; left:0; right:0; bottom:0; z-index:51;
+      background:var(--card); border-top:1px solid var(--line)}
+    .mtab{flex:1; display:flex; flex-direction:column; align-items:center; gap:2px; border:none;
+      background:none; color:var(--muted); font-size:11px; padding:8px 0 6px; cursor:pointer; font-family:inherit}
+    .mtab.active{color:var(--accent); font-weight:700}
+    #results,main#main,#list{padding-bottom:70px}
+    #results.single main#main{display:block}
+    #results.show-detail ~ .detail-back-fab{bottom:70px}
+  }
 </style>
 <link rel="stylesheet" href="notebook.css"><!-- โมดูล: สมุดคำศัพท์ -->
 <link rel="stylesheet" href="glossary.css"><!-- โมดูล: ป้ายประเภทคำ + tooltip -->
@@ -169,9 +231,10 @@
 <body>
 <header>
   <div class="wrap">
+    <button class="hamburger" id="src-open" title="ดูแหล่งข้อมูล" aria-label="ดูแหล่งข้อมูล">☰<span>ดูแหล่งข้อมูล</span></button>
     <div class="title">
-      <h1><img src="icon-192.png" alt="" style="height:1.05em;vertical-align:-0.16em;margin-right:.32em;border-radius:6px">StarDict</h1>
-      <span class="sub">พจนานุกรม บาลี–ไทย · ใช้ส่วนตัว</span>
+      <h1><img id="app-icon" src="icon-192.png" alt="ดูไอคอนแอพขนาดเต็ม" title="ดูไอคอนแอพขนาดเต็ม" style="height:1.05em;vertical-align:-0.16em;margin-right:.32em;border-radius:6px;cursor:pointer">StarDict</h1>
+      <span class="sub">แปลภาษา บาลี–ไทย · ใช้ส่วนตัว</span>
       <div class="tools">
         <button class="ctrlbtn" id="font-dec" title="ตัวอักษรเล็กลง" aria-label="ตัวอักษรเล็กลง">A−</button>
         <button class="ctrlbtn" id="font-inc" title="ตัวอักษรใหญ่ขึ้น" aria-label="ตัวอักษรใหญ่ขึ้น">A+</button>
@@ -190,12 +253,46 @@
   </div>
 </header>
 
-<div id="results">
-  <div id="list" aria-label="รายการคำที่พบ"></div>
-  <main id="main"></main>
+<div id="pager">
+  <div id="results">
+    <div id="list" aria-label="รายการคำที่พบ"></div>
+    <main id="main"></main>
+  </div>
+  <div id="srcPanel" aria-label="ตัวกรองแหล่งข้อมูล">
+    <div class="srcPanelHead">
+      <span>เลือกแหล่งข้อมูล</span>
+      <button class="srcClose" id="src-close" aria-label="ปิด">×</button>
+    </div>
+    <label class="srcRow"><input type="checkbox" id="src-named"><span>📖 มีที่มาแน่ชัด</span><b id="cnt-named"></b></label>
+    <div class="srcSubRow" id="src-named-sub">
+      <button class="srcExpand" id="src-named-toggle" type="button" aria-label="แสดงรายเล่ม">▸ แยกเป็นรายเล่ม</button>
+      <div class="srcSub hidden" id="src-named-children">
+        <label class="srcRow srcRow-sub" title="พจนานุกรม บาลี-ไทย-อังกฤษ ฉบับภูมิพโลภิกขุ"><input type="checkbox" id="src-bhumi"><span>📕 ภูมิพโลภิกขุ</span><b id="cnt-bhumi"></b></label>
+        <label class="srcRow srcRow-sub" title="ปทานุกรม บาลี-ไทย-อังกฤษ-สันสกฤต"><input type="checkbox" id="src-pathan"><span>📗 ปทานุกรม</span><b id="cnt-pathan"></b></label>
+      </div>
+    </div>
+    <label class="srcRow"><input type="checkbox" id="src-unknown"><span>❔ ไม่ทราบที่มาแน่ชัด</span><b id="cnt-unknown"></b></label>
+    <div class="srcHint">
+      <b>มีที่มาแน่ชัด</b>
+      <ol>
+        <li>พจนานุกรม บาลี-ไทย-อังกฤษ ฉบับภูมิพโลภิกขุ</li>
+        <li>ปทานุกรม บาลี-ไทย-อังกฤษ-สันสกฤต</li>
+      </ol>
+      <b>ไม่ทราบที่มาแน่ชัด</b>
+      <p>ข้อมูลจากชุด E-Tipitaka ที่ไม่ได้ระบุชื่อพจนานุกรมต้นฉบับ</p>
+      <hr class="srcHintHr">
+      <b>วิธีเลือกแหล่งข้อมูล</b>
+      <p>เลือกทั้งหมด : สำหรับการใช้งานทั่วไป<br>เลือกเฉพาะหัวข้อที่ต้องการ : สำหรับการใช้งานเฉพาะทาง (เช่น ต้องการอ้างอิงเฉพาะทาง)</p>
+    </div>
+  </div>
 </div>
 <button class="detail-back-fab" type="button" title="กลับไปรายการ" aria-label="กลับไปรายการ">↑ รายการ</button>
-<footer>พจนานุกรมบาลี-ไทย จากแอพ E-Tipitaka · ค้นแบบ offline บนเครื่องของคุณ</footer>
+<footer>พจนานุกรมบาลี-ไทย · ค้นแบบ offline บนเครื่องของคุณ</footer>
+
+<nav class="mtabs">
+  <button class="mtab" id="mtab-src" type="button">🗂️<span>แหล่งข้อมูล</span></button>
+  <button class="mtab active" id="mtab-dict" type="button">📖<span>แปลบาลี-ไทย</span></button>
+</nav>
 
 <div id="about-modal" class="modal hidden">
   <div class="modal-card">
@@ -207,7 +304,7 @@
     <h3>ที่มาของข้อมูล</h3>
     <p>ฐานข้อมูลพจนานุกรมนำมาจากโปรแกรม <b>E-Tipitaka</b><br>
       พัฒนาโดย <b>สุธี สุดประเสริฐ</b> (Sutee Sudprasert) · © 2010–2026<br>
-      ตัวโปรแกรมเผยแพร่ภายใต้ <a href="/LICENSE" target="_blank" rel="noopener">Apache License 2.0</a></p>
+      ตัวโปรแกรมเผยแพร่ภายใต้ <button class="linklike" data-doc="/LICENSE">Apache License 2.0</button></p>
 
     <h3>ขอกราบขอบพระคุณผลงานต้นฉบับ</h3>
     <p class="tag">ลิขสิทธิ์เนื้อหายังเป็นของผู้แต่ง/สำนักพิมพ์เดิม</p>
@@ -223,10 +320,26 @@
     <p>แอพนี้ <b>ไม่ใช่ผลงานทางการ</b>ของ E-Tipitaka — นำเฉพาะพจนานุกรมบาลี-ไทยมาทำเครื่องมือค้นหา,
       ถอดรหัสอักขระพิเศษเป็นอักษรไทยมาตรฐานเพื่อให้พิมพ์ค้นได้ (ไม่แก้เนื้อหาคำแปล),
       ฝังฟอนต์ และทำเวอร์ชันเว็บ/มือถือ</p>
+    <p class="tag">StarDict app © 2026 Chetphanu Suttadharo</p>
 
     <p class="tag">จัดทำด้วยความเคารพต่อผู้สร้างสรรค์ทุกท่าน หากเจ้าของสิทธิ์ประสงค์ให้แก้ไข/นำออก โปรดแจ้งได้<br>
-      <a href="/NOTICE" target="_blank" rel="noopener">NOTICE</a> ·
-      <a href="/LICENSE" target="_blank" rel="noopener">LICENSE</a></p>
+      <button class="linklike" data-doc="/NOTICE">NOTICE</button> ·
+      <button class="linklike" data-doc="/LICENSE">LICENSE</button></p>
+  </div>
+</div>
+
+<div id="doc-modal" class="modal hidden">
+  <div class="modal-card">
+    <button class="modal-close" id="doc-close" aria-label="ปิด">×</button>
+    <h2 id="doc-title"></h2>
+    <div id="doc-body" class="doc-body">กำลังโหลด…</div>
+  </div>
+</div>
+
+<div id="icon-modal" class="modal hidden">
+  <div class="modal-card icon-modal-card">
+    <button class="modal-close" id="icon-close" aria-label="ปิด">×</button>
+    <img src="icon-512.png" alt="StarDict icon">
   </div>
 </div>
 
@@ -252,7 +365,8 @@ function highlight(text, term){
 function cardHTML(r, term){
   const roman = r.roman ? `<span class="roman">${esc(r.roman)}</span>` : '';
   const eng = r.eng ? `<div class="eng"><span class="eng-tag">EN</span>${esc(r.eng)}</div>` : '';
-  const src = r.source ? `<div class="src">📖 ${esc(r.source)}</div>` : '';
+  const src = r.source ? `<div class="src">📖 ${esc(r.source)}</div>`
+    : `<div class="src-unknown">📖 ไม่ทราบที่มาแน่ชัด (จาก E-Tipitaka)</div>`;
   return `<div class="card">
     <p class="hw">${highlight(r.headword, term)}${roman}</p>
     <div class="content">${esc(r.content)}</div>
@@ -272,28 +386,45 @@ function setActiveList(i){
 }
 
 /* desktop: ทุกการ์ดเรียงในแผงขวา เลื่อนต่อเนื่อง (ซ้าย = outline) */
-function renderAll(){
+function renderAll(keepScroll){
   main.innerHTML = curRows.map((r, i) =>
     `<section class="dsec" data-i="${i}">${cardHTML(r, lastQuery)}</section>`).join('');
-  main.scrollTop = 0; curSel = -1; setActiveList(0);
+  if(!keepScroll) main.scrollTop = 0;
+  curSel = -1; setActiveList(0);
 }
 
-/* desktop: คลิก outline → เลื่อนการ์ดนั้นมาบนสุดของแผงขวา */
-function jumpTo(i){
+/* เลื่อน main ด้วยระยะเวลาคงที่ (ไม่ผูกกับระยะทาง) ให้คำที่อยู่ห่างกันมากก็เลื่อนเสร็จไว */
+let scrollAnimId = 0;
+function fastScrollTo(top, duration){
+  const start = main.scrollTop, diff = top - start;
+  const myId = ++scrollAnimId;
+  if(!diff) return;
+  const t0 = Date.now();
+  (function step(){
+    if(myId !== scrollAnimId) return;   // มีการเลื่อนใหม่มาแทนที่ระหว่างทาง ยกเลิกอันเก่า กันชนกัน
+    const t = Math.min(1, (Date.now() - t0) / duration);
+    const eased = t < 0.5 ? 2*t*t : 1 - Math.pow(-2*t+2, 2)/2;
+    main.scrollTop = start + diff * eased;
+    if(t < 1) setTimeout(step, 16);
+  })();
+}
+
+/* desktop: คลิก outline → เลื่อนการ์ดนั้นมา "กึ่งกลาง" แผงขวา (มือถือเข้าโหมดอ่าน: instant ไม่ animate) */
+function jumpTo(i, instant){
   const sec = main.querySelector('.dsec[data-i="'+i+'"]'); if(!sec) return;
-  const top = sec.getBoundingClientRect().top - main.getBoundingClientRect().top + main.scrollTop;
-  main.scrollTo({top, behavior:'smooth'});
+  const mr = main.getBoundingClientRect(), sr = sec.getBoundingClientRect();
+  let top = sr.top - mr.top + main.scrollTop - (mr.height - sr.height) / 2;
+  top = Math.max(0, Math.min(main.scrollHeight - mr.height, top));
+  if(instant) main.scrollTop = top; else fastScrollTo(top, 220);
   setActiveList(i);
 }
 
-/* มือถือ: drill-down การ์ดเดียว — โครงการ์ดเดิม เพื่อให้ glossary/hub/notebook ทำงานต่อ */
+/* มือถือ: แตะคำ → เข้าโหมดอ่าน เลื่อนอ่านคำถัดไปได้ต่อเนื่องเหมือน desktop (กลับด้วยปุ่ม "↑ รายการ") */
 function showDetail(i){
   if(i < 0 || i >= curRows.length) return;
-  curSel = i;
-  main.innerHTML = `<button class="detail-back" type="button">← กลับไปรายการ</button>` + cardHTML(curRows[i], lastQuery);
-  main.scrollTop = 0;
-  listEl.querySelectorAll('.litem').forEach((el, idx) => el.classList.toggle('active', idx === i));
   resultsEl.classList.add('show-detail');
+  renderAll(true);
+  jumpTo(i, true);
 }
 
 function paint(term){
@@ -316,7 +447,10 @@ function paint(term){
   else renderAll();                     // desktop: โชว์ทุกการ์ด เลื่อนได้ + outline jump
 }
 
-function render(data, term){ curRows = data.results || []; paint(term); }
+function render(data, term){
+  curRows = (data.results || []).filter(r => srcAllowed(r.source));
+  paint(term);
+}
 
 function showServerError(){
   resultsEl.classList.add('single'); resultsEl.classList.remove('show-detail'); listEl.innerHTML='';
@@ -368,7 +502,8 @@ async function doSearch(term){
 }
 
 function welcome(){
-  const samples = ['ธมฺม','พุทฺธ','สงฺฆ','กมฺม','นิพฺพาน','เมตฺตา','ปญฺญา','สติ'];
+  const PUA_TH = String.fromCharCode(0xF700), PUA_NY = String.fromCharCode(0xF70F);
+  const samples = ['พุทฺธ','ธมฺม','สงฺฆ', PUA_TH+'าน', 'กมฺม','นิพฺพาน','เมตฺตา', 'ป'+PUA_NY+'ฺ'+PUA_NY+'า', 'สติ'];
   return `<div class="empty">
     <div class="big">📜</div>
     <div>พิมพ์คำบาลีเพื่อค้นความหมาย</div>
@@ -424,6 +559,36 @@ $('#about-open').addEventListener('click', () => aboutModal.classList.remove('hi
 $('#about-close').addEventListener('click', closeAbout);
 aboutModal.addEventListener('click', e => { if(e.target === aboutModal) closeAbout(); });
 
+/* คลิกไอคอนแอพ → ดูรูปขนาดเต็ม */
+const iconModal = $('#icon-modal');
+$('#app-icon').addEventListener('click', () => iconModal.classList.remove('hidden'));
+$('#icon-close').addEventListener('click', () => iconModal.classList.add('hidden'));
+iconModal.addEventListener('click', e => { if(e.target === iconModal) iconModal.classList.add('hidden'); });
+
+/* ดู LICENSE/NOTICE ในแอพเอง (fetch ข้อความมาแสดง แทนการลิงก์ไปไฟล์ตรงๆ — มือถือบางตัวจะ prompt ดาวน์โหลดไฟล์แทนที่จะเปิดดู) */
+const docModal = $('#doc-modal'), docTitle = $('#doc-title'), docBody = $('#doc-body');
+function closeDoc(){ docModal.classList.add('hidden'); }
+$('#doc-close').addEventListener('click', closeDoc);
+docModal.addEventListener('click', e => { if(e.target === docModal) closeDoc(); });
+document.querySelectorAll('.linklike[data-doc]').forEach(btn => {
+  btn.addEventListener('click', async () => {
+    const name = btn.dataset.doc;
+    docTitle.textContent = name.replace(/^\//, '');
+    docBody.textContent = 'กำลังโหลด…';
+    docModal.classList.remove('hidden');
+    try{
+      const res = await fetch(name);
+      const text = (await res.text()).replace(/^=+[ \t]*$/gm, '');
+      docBody.innerHTML = text.split(/\n\s*\n/)
+        .map(block => block.trim())
+        .filter(Boolean)
+        .map(block => `<p>${esc(block)}</p>`).join('');
+    }catch(e){
+      docBody.textContent = 'โหลดไม่สำเร็จ';
+    }
+  });
+});
+
 document.addEventListener('keydown', e => {
   if(e.key === 'Escape'){
     if(!aboutModal.classList.contains('hidden')){ closeAbout(); return; }
@@ -465,6 +630,61 @@ function applyEng(){
 }
 applyEng();
 $('#eng-toggle').addEventListener('click', () => { engOn = !engOn; applyEng(); });
+
+/* ---------- ตัวกรองแหล่งข้อมูล: มีที่มาแน่ชัด (แยกรายเล่ม: ภูมิพโลภิกขุ/ปทานุกรม) / ไม่ทราบที่มาแน่ชัด ---------- */
+const SRC_BHUMI_TAG = 'ภูมิพโลภิกขุ';
+let showBhumi = localStorage.getItem('pali_src_bhumi') !== '0';
+let showPathan = localStorage.getItem('pali_src_pathan') !== '0';
+let showUnknownSrc = localStorage.getItem('pali_src_unknown') !== '0';
+function srcAllowed(source){
+  if(!source) return showUnknownSrc;
+  return source.indexOf(SRC_BHUMI_TAG) !== -1 ? showBhumi : showPathan;
+}
+const srcNamedCb = $('#src-named'), srcUnknownCb = $('#src-unknown');
+const srcBhumiCb = $('#src-bhumi'), srcPathanCb = $('#src-pathan');
+function applySrcFilter(){
+  srcBhumiCb.checked = showBhumi;
+  srcPathanCb.checked = showPathan;
+  srcUnknownCb.checked = showUnknownSrc;
+  srcNamedCb.checked = showBhumi && showPathan;
+  srcNamedCb.indeterminate = showBhumi !== showPathan;
+  localStorage.setItem('pali_src_bhumi', showBhumi ? '1' : '0');
+  localStorage.setItem('pali_src_pathan', showPathan ? '1' : '0');
+  localStorage.setItem('pali_src_unknown', showUnknownSrc ? '1' : '0');
+  if(lastQuery) doSearch(lastQuery);
+}
+applySrcFilter();
+srcNamedCb.addEventListener('change', () => {
+  showBhumi = showPathan = srcNamedCb.checked; applySrcFilter();
+});
+srcBhumiCb.addEventListener('change', () => { showBhumi = srcBhumiCb.checked; applySrcFilter(); });
+srcPathanCb.addEventListener('change', () => { showPathan = srcPathanCb.checked; applySrcFilter(); });
+srcUnknownCb.addEventListener('change', () => { showUnknownSrc = srcUnknownCb.checked; applySrcFilter(); });
+$('#src-named-toggle').addEventListener('click', () => {
+  const box = $('#src-named-children'), btn = $('#src-named-toggle');
+  const open = box.classList.toggle('hidden') === false;
+  btn.textContent = (open ? '▾' : '▸') + ' แยกเป็นรายเล่ม';
+});
+function setMobileTab(which){
+  const dt = $('#mtab-dict'), st = $('#mtab-src');
+  if(dt) dt.classList.toggle('active', which === 'dict');
+  if(st) st.classList.toggle('active', which === 'src');
+}
+function openSrcPanel(){ document.body.classList.add('src-open'); setMobileTab('src'); }
+function closeSrcPanel(){ document.body.classList.remove('src-open'); setMobileTab('dict'); }
+$('#src-open').addEventListener('click', () =>
+  document.body.classList.contains('src-open') ? closeSrcPanel() : openSrcPanel());
+$('#src-close').addEventListener('click', closeSrcPanel);
+const mtabDict = $('#mtab-dict'), mtabSrc = $('#mtab-src');
+if(mtabDict) mtabDict.addEventListener('click', closeSrcPanel);
+if(mtabSrc) mtabSrc.addEventListener('click', openSrcPanel);
+fetch('/api/srccounts').then(r => r.json()).then(d => {
+  if(!d.ok) return;
+  $('#cnt-named').textContent = d.named.toLocaleString('th') + ' คำ';
+  $('#cnt-bhumi').textContent = d.bhumi.toLocaleString('th') + ' คำ';
+  $('#cnt-pathan').textContent = d.pathan.toLocaleString('th') + ' คำ';
+  $('#cnt-unknown').textContent = d.unknown.toLocaleString('th') + ' คำ';
+}).catch(() => {});
 
 if(location.protocol === 'file:'){
   q.disabled = true;

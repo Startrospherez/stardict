@@ -1,9 +1,11 @@
 /* โมดูล: ส่งคำแนะนำพัฒนาแอพ — ห่อ IIFE กันชน global, ไม่แตะ logic หลัก
-   เว็บบน Netlify: POST แบบ AJAX เข้า Netlify Forms (ผู้ใช้ไม่ต้องเปิดหน้าเมล)
-   ที่อื่น/ออฟไลน์/เซิร์ฟเวอร์ local: fallback เปิด mailto ให้ */
+   POST แบบ AJAX เข้า Formspree (ผู้ใช้ไม่ต้องเปิดหน้าเมล/login ที่ไหน — ส่งแบบ anonymous ได้จริง
+   ถ้าเว้นช่อง "ชื่อผู้ส่ง"/"ติดต่อกลับ" ว่างไว้)
+   ออฟไลน์/เน็ตมีปัญหา: fallback เปิด mailto ให้ */
 (function(){
   'use strict';
   var MAIL = 'chetphanu.sut@gmail.com';
+  var FORM_ENDPOINT = 'https://formspree.io/f/xlgywbdw';
   var APP = 'StarDict';
   var DEF_SUBJECT = 'คำแนะนำในการพัฒนาแอพ ' + APP;
 
@@ -68,15 +70,13 @@
     if(!v.message){ setStatus('กรุณากรอกคำแนะนำก่อนส่ง', 'err'); $('#fb-message').focus(); return; }
     sendBtn.disabled = true; setStatus('กำลังส่ง…');
 
-    // Netlify Forms: POST แบบ urlencoded เข้า '/' (รวม form-name=feedback)
-    var data = new URLSearchParams();
-    data.append('form-name', 'feedback');
+    var data = new FormData();
     data.append('subject', v.subject || DEF_SUBJECT);
     data.append('message', v.message);
-    data.append('sender',  v.sender);
-    data.append('contact', v.contact);
+    if(v.sender)  data.append('sender',  v.sender);
+    if(v.contact) data.append('contact', v.contact);
 
-    fetch('/', { method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:data.toString() })
+    fetch(FORM_ENDPOINT, { method:'POST', headers:{'Accept':'application/json'}, body:data })
       .then(function(r){
         if(r.ok){
           setStatus('ส่งเรียบร้อย ขอบคุณมากครับ 🙏', 'ok');
@@ -84,7 +84,7 @@
           setTimeout(close, 1600);
         } else { throw new Error('http ' + r.status); }
       })
-      .catch(function(){ mailtoFallback(v); })   // local server / offline / no Netlify → เปิดเมลแทน
+      .catch(function(){ mailtoFallback(v); })   // เน็ตมีปัญหา/ออฟไลน์ → เปิดเมลแทน
       .finally(function(){ sendBtn.disabled = false; });
   });
 

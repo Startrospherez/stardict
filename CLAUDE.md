@@ -1,3 +1,5 @@
+# Nalin (นลิน)
+
 # Pali Translator — บันทึกโปรเจกต์ (อ่านก่อนเริ่มงานทุกครั้ง)
 
 ## เป้าหมาย
@@ -146,16 +148,26 @@
   - **เครื่องหมายเพศมีหลาย encoding** (`นปุ.` มี ≥2 ไบต์แบบ, `นปْุ.`/`ปْุ.` มี combining ปน) → ต้อง normalize ก่อนเทียบ whitelist
 - แนวทางปลอดภัย: whitelist + ไม่ทำลายข้อความเดิม(เก็บใน title) + ทำเป็น display layer/โมดูลแยก + มีสวิตช์ปิด
 
-## Deploy (Netlify) — โปรเจกต์ผูกแล้ว
-- โปรเจกต์ Netlify ที่ใช้: **`stardict`** (URL: **stardict.netlify.app**) (drag-drop ครั้งแรกผูกไว้แล้ว — URL เดิมไม่เปลี่ยน)
-- **Feedback (Netlify Forms):** หลัง deploy v14 (มี hidden form) ครั้งแรก → เมนู **Forms** จะเจอฟอร์ม "feedback" →
-  ตั้ง notification email → chetphanu.sut@gmail.com (ครั้งเดียว). ก่อน deploy ฟอร์มยังไม่โผล่
-- **อัปเดตเว็บ:** ลากโฟลเดอร์ **`PaliDict/web` ทั้งโฟลเดอร์** ไปวางในกล่อง **"Production deploys → Drag and drop"**
-  ในหน้า dashboard ของโปรเจกต์ (ไม่ใช่ netlify.com/drop ที่จะสร้างโปรเจกต์ใหม่). อย่าลากทั้ง `PaliDict`/ทั้ง repo
-- **ทุกครั้งหลัง deploy** ต้องบั๊ม `CACHE` ใน `sw.js` (v→v+1) ก่อน ไม่งั้นเครื่องที่เคยเปิดเห็นของเก่า;
-  อุปกรณ์ที่ Add to Home Screen ให้ปิดแอพออกจาก background แล้วเปิดใหม่ (หรือ unregister SW)
-- กล่อง **"Build with an AI agent" (Claude Agent ของ Netlify)** = คนละระบบกับงานนี้ — เราแก้ไฟล์ในเครื่องแล้ว
-  drag-drop เอง ไม่ใช้ช่องนั้น (มันไม่เห็น local files/CLAUDE.md/กฎ normalize-mirror/sw.js cache)
+## Source control + Deploy
+- **GitHub: `https://github.com/Startrospherez/stardict` (private repo, แยกจาก qoltools เด็ดขาด)**
+  repo = โฟลเดอร์นี้ทั้งหมด แต่ใช้ **`.gitignore` แบบ allowlist** (deny-all `*` แล้วเปิดเฉพาะที่ต้องใช้: `PaliDict/**`,
+  `abbreviations*.tsv`, `CLAUDE.md`, `README.md`) — **กัน `E-Tipitaka/`(ต้นฉบับ, ห้ามแก้/ไม่เกี่ยวกับ deploy) +
+  ไฟล์ส่วนตัว(รูปสแกน/.xlsx/.tmp/`__pycache__`/`.claude/`) ไม่ขึ้น repo โดยอัตโนมัติ** — เพิ่มไฟล์ใหม่นอก allowlist
+  ต้องเปิดใน `.gitignore` เองก่อน commit ถึงจะขึ้น (ปลอดภัยกว่า blocklist เพราะของใหม่ถูกกันไว้ก่อนโดย default)
+  - workflow ปกติ: แก้ไฟล์ใน `PaliDict/` → `git add -A && git commit -m "..." && git push`
+  - **StarDict เป็นแค่ "การ์ดลิงก์" บนหน้า qoltools (hub รวม tools)** — repo/dev คนละที่กันเด็ดขาด ไม่รวม code
+- **Netlify เลิกใช้แล้ว** (เปลี่ยนเป็น GitHub Pages ผ่าน hub repo ข้างล่างนี้แทน) — **Feedback fallback เป็น mailto เสมอ**
+  (ไม่มี Netlify Forms backend อีกแล้ว แต่โค้ด `feedback.js` เดิม catch POST ไม่ ok แล้ว fallback mailto โดยอัตโนมัติ
+  ไม่ต้องแก้โค้ด). hidden `<form data-netlify>` ใน `web/index.html` เหลือไว้เฉยๆ ไม่กระทบ (ลบทิ้งได้แต่ไม่จำเป็น)
+- **Deploy จริงไปทาง qoltools hub (repo คนละตัว, agent คนละ session คอย sync ให้):**
+  hub = `https://github.com/Startrospherez/star` (Pages: **https://startrospherez.github.io/star/**),
+  StarDict ขึ้นอยู่ที่ **https://startrospherez.github.io/star/pali-dict/** (copy มาจาก `PaliDict/web/` ของ repo นี้,
+  ตัด build scripts/.bat/.md instructions ออกเพราะ deploy ไม่ต้องใช้). เพิ่มเป็น card ที่ 4 ในหน้า hub แล้ว
+  - **stardict repo (ที่นี่) ยังเป็น source of truth สำหรับพัฒนา** — แก้ DB/ฟีเจอร์ใน `PaliDict/web/` ตามปกติ
+    แล้ว **ส่ง cross-session message บอก agent ฝั่ง hub** (session ที่ดูแล `D:\Karn\2 Areas\Agents\Website Engineer
+    helper`) ว่าอัปเดตแล้ว เขาจะ copy sync เข้า `pali-dict/` ใน star repo + push ให้เอง — ผู้ใช้ไม่ต้องทำอะไรเอง
+  - ก่อนแจ้ง sync: ทำตามเช็คลิสต์ปกติให้ครบก่อน (บั๊ม `sw.js` CACHE v→v+1 ถ้าแก้ asset ใดใน `web/`, แก้ทั้ง `web/xxx`
+    และ `PaliDict/xxx` ให้ตรงกัน) เพราะฝั่ง hub จะ copy ไฟล์ตรงไปทั้งโฟลเดอร์ ไม่รู้ context ว่าอะไรเปลี่ยน
 
 ## ขั้นต่อไป (NEXT STEP)
 - **UI 2-pane เฟส 2 (v11, แก้ render หลัก):** Desktop = แผงขวาเป็น "เอกสารเดียว" ทุกการ์ดเรียงต่อกัน (`.dsec[data-i]`)
