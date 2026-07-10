@@ -126,7 +126,7 @@
   .chip{
     display:inline-block; background:var(--chip); color:var(--accent);
     border-radius:20px; padding:3px 12px; font-size:calc(14px * var(--fs)); margin:4px 4px 0 0;
-    cursor:pointer; border:1px solid var(--line);
+    cursor:pointer; border:1px solid var(--line); font-family:var(--pali-font);
   }
   .chip:hover{background:var(--chip-h)}
   footer{text-align:center; color:var(--muted); font-size:12px; padding:20px}
@@ -158,7 +158,9 @@
   #srcPanel{display:none; background:var(--card)}
   .srcPanelHead{display:flex; align-items:center; justify-content:space-between;
     padding:14px 16px; font-weight:700; color:var(--accent); border-bottom:1px solid var(--line)}
-  .srcClose{display:none; border:none; background:none; font-size:22px; color:var(--muted); cursor:pointer; line-height:1}
+  .srcClose{display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px;
+    border:none; background:none; font-size:22px; color:var(--muted); cursor:pointer; line-height:1}
+  .srcClose:hover{color:var(--ink); background:var(--chip); border-radius:50%}
   .srcRow{display:flex; align-items:center; gap:8px; padding:12px 16px;
     border-bottom:1px solid var(--line); cursor:pointer; font-size:14px}
   .srcRow-sub{padding:9px 16px 9px 30px; border-bottom:none}
@@ -200,7 +202,7 @@
       transform:translateX(-100%); transition:transform .25s ease; -webkit-overflow-scrolling:touch}
     body.src-open #srcPanel{transform:translateX(0)}
     body.src-open .detail-back-fab{display:none !important}
-    .srcClose{display:block}
+    .srcClose{display:inline-flex}
     .mtabs{display:flex; position:fixed; left:0; right:0; bottom:0; z-index:51;
       background:var(--card); border-top:1px solid var(--line)}
     .mtab{flex:1; display:flex; flex-direction:column; align-items:center; gap:2px; border:none;
@@ -261,7 +263,7 @@
   <div id="srcPanel" aria-label="ตัวกรองแหล่งข้อมูล">
     <div class="srcPanelHead">
       <span>เลือกแหล่งข้อมูล</span>
-      <button class="srcClose" id="src-close" aria-label="ปิด">×</button>
+      <button class="srcClose" id="src-close" title="พับแผงแหล่งข้อมูล" aria-label="พับแผงแหล่งข้อมูล">×</button>
     </div>
     <label class="srcRow"><input type="checkbox" id="src-named"><span>📖 มีที่มาแน่ชัด</span><b id="cnt-named"></b></label>
     <div class="srcSubRow" id="src-named-sub">
@@ -593,6 +595,7 @@ document.querySelectorAll('.linklike[data-doc]').forEach(btn => {
 
 document.addEventListener('keydown', e => {
   if(e.key === 'Escape'){
+    if(document.body.classList.contains('src-open')){ closeSrcPanel(); return; }
     if(!aboutModal.classList.contains('hidden')){ closeAbout(); return; }
     q.value=''; q.focus(); doSearch('');
   }
