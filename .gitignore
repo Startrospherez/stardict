@@ -7,8 +7,6 @@
 !abbreviations.tsv
 !abbreviations-null.tsv
 !abbreviations-patanukrom.tsv
-!AGENTS.md
-!CLAUDE.md
 !README.md
 
 # ของที่ไม่ต้องการแม้อยู่ใต้ PaliDict/ (build artifact / IDE-local / ไฟล์ชั่วคราว)
