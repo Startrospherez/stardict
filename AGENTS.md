@@ -171,8 +171,9 @@
     และ `PaliDict/xxx` ให้ตรงกัน) เพราะฝั่ง hub จะ copy ไฟล์ตรงไปทั้งโฟลเดอร์ ไม่รู้ context ว่าอะไรเปลี่ยน
   - ถ้าผู้ช่วย push ฝั่ง hub เอง ให้โฟกัสเฉพาะ StarDict: ก่อน commit/push ต้องตรวจ `git diff --stat` หรือ
     `git status --short` ให้ไฟล์ที่เกี่ยวกับงานอยู่ใต้ `pali-dict/` เท่านั้น (ยกเว้นเอกสาร repo ที่ผู้ใช้ขอชัดเจน).
-    หลัง commit ให้ตรวจ `git show --name-only HEAD` ว่าไม่ได้แตะ `index.html` หน้า hub หลัก, `tools/`, `assets/`,
-    หรือ module อื่นโดยไม่ตั้งใจ
+    ก่อน push ต้องตรวจ `git log --oneline origin/<branch>..HEAD` ด้วย; ถ้ามี commit ที่ค้างอยู่และแตะ module อื่น
+    เช่น `tools/`, `assets/`, `index.html` หน้า hub หลัก, หรือ Mindmap/ScratchPad/Relationship/Abhidhamma ให้หยุดและถามผู้ใช้ก่อน
+    ห้าม push รวมไปกับงาน StarDict โดยพลการ. หลัง commit ให้ตรวจ `git show --name-only HEAD` ว่าไม่ได้แตะ module อื่นโดยไม่ตั้งใจ
   - `AGENTS.md` และ `CLAUDE.md` เป็นไฟล์เอกสาร/คำสั่งงานปกติของ repo: ควร track หรือ ignore ให้ชัดจน `git status`
     สะอาด ไม่ต้องรายงานผู้ใช้ทุกครั้งเพียงเพราะเป็น untracked noise; รายงานเฉพาะเมื่อมีการแก้จริงหรือเกี่ยวกับงาน
 
