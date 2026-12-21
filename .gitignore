@@ -8,6 +8,9 @@
 !abbreviations-null.tsv
 !abbreviations-patanukrom.tsv
 !README.md
+!GEMINI.md
+!.github/
+!.github/**
 
 # ของที่ไม่ต้องการแม้อยู่ใต้ PaliDict/ (build artifact / IDE-local / ไฟล์ชั่วคราว)
 PaliDict/__pycache__/
